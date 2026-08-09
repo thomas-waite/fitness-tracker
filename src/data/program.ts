@@ -22,7 +22,7 @@ export const EXERCISES: Record<string, ExerciseDef> = {
 export const PROGRAM: ProgramDay[] = [
   {
     dayKey: 'monday',
-    title: 'Monday',
+    title: 'Push Day',
     slots: [
       { slotId: 'squat', exerciseId: 'squat', sets: 5, reps: 5, progresses: true },
       { slotId: 'bench', exerciseId: 'bench', sets: 5, reps: 5, progresses: true },
@@ -32,7 +32,7 @@ export const PROGRAM: ProgramDay[] = [
   },
   {
     dayKey: 'wednesday',
-    title: 'Wednesday',
+    title: 'Pull Day',
     slots: [
       {
         slotId: 'squat-light',
@@ -50,7 +50,7 @@ export const PROGRAM: ProgramDay[] = [
   },
   {
     dayKey: 'friday',
-    title: 'Friday',
+    title: 'Leg Day',
     slots: [
       { slotId: 'squat', exerciseId: 'squat', sets: 5, reps: 5, progresses: true },
       { slotId: 'bench', exerciseId: 'bench', sets: 5, reps: 5, progresses: true },

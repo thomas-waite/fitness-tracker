@@ -42,7 +42,7 @@ export default function SummaryScreen({
           <span className="tile-label">Next workout</span>
           <span className="tile-value">
             {getDay(nextKey).title},{' '}
-            {nextDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+            {nextDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
           </span>
         </div>
       </div>

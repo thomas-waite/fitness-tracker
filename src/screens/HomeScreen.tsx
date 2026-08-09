@@ -32,7 +32,10 @@ export default function HomeScreen({
         </p>
       )}
       {!isScheduled && (
-        <p className="subtle">Up next in your program: {getDay(scheduledKey).title}</p>
+        <p className="subtle">
+          Usually on {dayKey[0].toUpperCase() + dayKey.slice(1)} · Up next in your program:{' '}
+          {getDay(scheduledKey).title}
+        </p>
       )}
 
       <div className="chip-row day-picker">
