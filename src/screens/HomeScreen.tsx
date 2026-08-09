@@ -1,6 +1,7 @@
-import { EXERCISES, getDay } from '../data/program'
+import { useState } from 'react'
+import { EXERCISES, PROGRAM, getDay } from '../data/program'
 import { nextDayKey, nextWorkoutDate } from '../logic/schedule'
-import type { AppState } from '../types'
+import type { AppState, DayKey } from '../types'
 
 export default function HomeScreen({
   state,
@@ -8,23 +9,44 @@ export default function HomeScreen({
   onCustom,
 }: {
   state: AppState
-  onStart: () => void
+  onStart: (dayKey: DayKey) => void
   onCustom: () => void
 }) {
-  const dayKey = nextDayKey(state.logs)
+  const scheduledKey = nextDayKey(state.logs)
+  const [selectedKey, setSelectedKey] = useState<DayKey | null>(null)
+  const dayKey = selectedKey ?? scheduledKey
   const day = getDay(dayKey)
+  const isScheduled = dayKey === scheduledKey
   const date = nextWorkoutDate(state.logs)
   const isToday = date.toDateString() === new Date().toDateString()
 
   return (
     <div className="screen home">
-      <p className="eyebrow">{isToday ? 'Today’s Workout' : 'Next Workout'}</p>
+      <p className="eyebrow">
+        {isScheduled ? (isToday ? 'Today’s Workout' : 'Next Workout') : 'Selected Workout'}
+      </p>
       <h1 className="day-title">{day.title.toUpperCase()}</h1>
-      {!isToday && (
+      {isScheduled && !isToday && (
         <p className="subtle">
           Next scheduled: {date.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
         </p>
       )}
+      {!isScheduled && (
+        <p className="subtle">Up next in your program: {getDay(scheduledKey).title}</p>
+      )}
+
+      <div className="chip-row day-picker">
+        {PROGRAM.map((d) => (
+          <button
+            key={d.dayKey}
+            className={d.dayKey === dayKey ? 'chip selected' : 'chip'}
+            onClick={() => setSelectedKey(d.dayKey)}
+          >
+            {d.title}
+            {d.dayKey === scheduledKey ? ' •' : ''}
+          </button>
+        ))}
+      </div>
 
       <ul className="checklist">
         {day.slots.map((slot) => (
@@ -41,7 +63,7 @@ export default function HomeScreen({
 
       <p className="progress-line">0 / {day.slots.length} complete</p>
 
-      <button className="btn-primary" onClick={onStart}>
+      <button className="btn-primary" onClick={() => onStart(dayKey)}>
         Start Workout
       </button>
       <button className="btn-secondary" onClick={onCustom}>

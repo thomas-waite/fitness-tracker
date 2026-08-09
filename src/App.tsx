@@ -3,8 +3,7 @@ import { applyProgression, type ProgressionChange } from './logic/progression'
 import { best1RM, best1RMInLog, heaviestSet, logVolume, bestSessionVolume } from './logic/stats'
 import { buildActiveWorkout, useAppState } from './store/useAppState'
 import { EXERCISES, getDay } from './data/program'
-import { nextDayKey } from './logic/schedule'
-import type { LoggedEntry, WorkoutLog } from './types'
+import type { DayKey, LoggedEntry, WorkoutLog } from './types'
 import HomeScreen from './screens/HomeScreen'
 import WorkoutScreen from './screens/WorkoutScreen'
 import CustomWorkoutScreen from './screens/CustomWorkoutScreen'
@@ -29,8 +28,7 @@ export default function App() {
   const [summary, setSummary] = useState<WorkoutSummary | null>(null)
   const [customOpen, setCustomOpen] = useState(false)
 
-  const startWorkout = () => {
-    const dayKey = nextDayKey(state.logs)
+  const startWorkout = (dayKey: DayKey) => {
     store.update({ activeWorkout: buildActiveWorkout(dayKey, state.progression) })
   }
 
